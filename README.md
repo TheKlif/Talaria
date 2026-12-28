@@ -9,7 +9,7 @@
 
 ## Android
 HTTPS is required for PWA installation and the native share sheet. A plain `http://192.168.x.x` address provides neither.
-One option is Tailscale on both devices, then run `tailscale serve --bg 8000` on the PC and open the HTTPS address it prints.
+One option is Tailscale Funnel on the PC only: run `tailscale funnel --bg 8000` and open the HTTPS address it prints. The sign-in page is then public, so use a long password.
 
 * PWA: open the address in Chrome, then use the browser menu to install or add to the home screen.
 * FeedMe: choose the FreshRSS or Google Reader compatible account type. Server: the same address
