@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f4b43">
+<title>Talaria</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Talaria</h1>
+  <input id="user" placeholder="Username" autocomplete="username" required>
+  <input id="pass" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button>Sign in</button>
+</form>
+<div id="app" hidden>
+  <header>
+    <button id="menu">Feeds</button>
+    <strong id="heading">All items</strong>
+    <select id="order" aria-label="Sort order">
+      <option value="asc">Oldest first</option>
+      <option value="desc">Newest first</option>
+    </select>
+    <select id="mode" aria-label="Default view" title="Default view">
+      <option value="titles">Headlines</option>
+      <option value="preview">Previews</option>
+      <option value="full">Full text</option>
+      <option value="auto">Auto</option>
+      <option value="page">Web page</option>
+    </select>
+    <button id="logout">Sign out</button>
+  </header>
+  <nav>
+    <label><input type="checkbox" id="manage"> Manage / Show All</label>
+    <div id="tree"></div>
+    <form id="add">
+      <input id="url" type="url" placeholder="Feed URL" required>
+      <input id="folder" placeholder="Folder (optional)">
+      <button>Add feed</button>
+    </form>
+    <label class="btn">Import OPML<input type="file" id="import" accept=".opml,.xml" hidden></label>
+    <button id="export">Export OPML</button>
+  </nav>
+  <main id="list"></main>
+</div>
+<p id="status" role="status"></p>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

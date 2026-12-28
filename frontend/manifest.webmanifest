@@ -1,0 +1,5 @@
+{
+  "name": "Talaria", "short_name": "Talaria", "start_url": "./", "scope": "./",
+  "display": "standalone", "background_color": "#151a19", "theme_color": "#1f4b43",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,8 @@
+# Secrets and personal data
+backend/config.json
+backend/reader.db*
+*.opml
+
+# Generated
+backend/.venv/
+__pycache__/
