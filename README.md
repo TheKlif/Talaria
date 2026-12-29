@@ -9,9 +9,11 @@
 
 ## Android
 HTTPS is required for PWA installation and the native share sheet. A plain `http://192.168.x.x` address provides neither.
-One option is Tailscale Funnel on the PC only: run `tailscale funnel --bg 8000` and open the HTTPS address it prints. The sign-in page is then public, so use a long password.
 
-* PWA: open the address in Chrome, then use the browser menu to install or add to the home screen.
+One option is Tailscale Funnel on the PC only: run `tailscale funnel --bg 8000` and open the HTTPS address it prints. The sign-in page is then public and has no login lockout, so use a long, unique password.
+Check it with `tailscale funnel status`, or turn it off with `tailscale funnel --https=443 off`.
+
+* PWA: open the address in Chrome or Firefox, then use the browser menu to install or add to the home screen.
 * FeedMe: choose the FreshRSS or Google Reader compatible account type. Server: the same address
   (if a FreshRSS style URL is requested, append `/api/greader.php`). Use the username and password from `config.json`.
 

@@ -52,7 +52,7 @@ async function open(next) {
   const seq = ++loadSeq;
   view = next;
   $("heading").textContent = view.title || "All items";
-  document.body.classList.remove("nav-open");
+
   const q = new URLSearchParams({ order: $("order").value });
   if (view.feed) q.set("feed", view.feed);
   if (view.folder) q.set("folder", view.folder);
@@ -73,7 +73,10 @@ const change = async (path, method, body) => {
 function row(name, count, target, ...tools) {
   const active = view.feed === target.feed && view.folder === target.folder;
   return el("div", { className: "row" + (active ? " active" : "") },
-    el("button", { className: "name", onclick: () => run(open({ ...target, title: name })) },
+    el("button", { className: "name", onclick: () => {
+      document.body.classList.remove("nav-open");
+      run(open({ ...target, title: name }));
+    } },
       el("span", {}, name), el("b", {}, count || "")),
     ...($("manage").checked ? tools : []));
 }
@@ -124,7 +127,7 @@ function drawTree() {
   }
   $("tree").replaceChildren(...tree);
   const total = sum(feeds);
-  $("menu").textContent = total ? `Feeds (${total})` : "Feeds";
+  $("menu").textContent = total ? `☰ ${total}` : "☰";
 }
 
 const safeUrl = (url, base) => {
@@ -358,7 +361,10 @@ $("order").onchange = () => {
   $("order").blur(); run(open(view));
 };
 $("manage").onchange = () => run(open(view));
-$("menu").onclick = () => document.body.classList.toggle("nav-open");
+$("menu").onclick = () => {
+  document.body.classList.toggle("nav-open");
+  $("list").scrollTop = lastTop;
+};
 $("logout").onclick = signOut;
 setInterval(() => token && run(refresh()), 300000);
 document.addEventListener("visibilitychange", () => !document.hidden && token && run(refresh()));

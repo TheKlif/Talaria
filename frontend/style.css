@@ -53,4 +53,8 @@ article.open { border-left: 3px solid var(--accent); }
   nav { display: none; }
   .nav-open nav { display: flex; }
   .nav-open main { display: none; }
+  header select, #logout { display: none; }
+  .nav-open header select, .nav-open #logout { display: block; }
+  .nav-open header strong { flex-basis: 70%; }
+  article { border-bottom-width: 8px; }
 }
