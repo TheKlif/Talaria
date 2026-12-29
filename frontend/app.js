@@ -61,6 +61,7 @@ async function open(next) {
   const data = await api("/api/items?" + q);
   if (seq !== loadSeq) return;
   items = data; current = -1; drawList(); drawTree();
+  $("list").scrollTop = lastTop = 0;
 }
 
 const run = promise => promise.catch(err => say(err.message));
@@ -239,6 +240,9 @@ function drawList() {
           link ? el("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Open original") : "",
           feed ? viewPicker(feed) : ""));
     } else if (mode === "preview") node.append(preview(item, i));
+    node.onclick = e => {
+      if (!item.read && !e.target.closest("button,select,label")) setRead(item, true);
+    };
     return node;
   }));
 }
@@ -249,7 +253,21 @@ function select(i) {
   drawList();
   if (!items[i].read) setRead(items[i], true);
   $("list").children[i].scrollIntoView({ block: "start" });
+  lastTop = $("list").scrollTop;
 }
+
+let lastTop = 0;
+$("list").addEventListener("scroll", () => {
+  const list = $("list"), top = list.scrollTop, down = top > lastTop;
+  lastTop = top;
+  if (!down) return;
+  const edge = list.getBoundingClientRect().top;
+  const atEnd = top + list.clientHeight >= list.scrollHeight - 2;
+  [...list.children].forEach((node, i) => {
+    if (items[i] && !items[i].read && (atEnd || node.getBoundingClientRect().bottom <= edge + 1))
+      setRead(items[i], true);
+  });
+});
 
 function apply(item, read) {
   if (Boolean(item.read) === read) return;

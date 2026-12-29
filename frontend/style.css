@@ -46,7 +46,9 @@ article.open { border-left: 3px solid var(--accent); }
 #status { position: fixed; bottom: .5rem; left: 50%; translate: -50%; margin: 0; background: var(--ink); color: var(--bg); padding: .3rem .8rem; border-radius: 4px; }
 #status:empty { display: none; }
 @media (max-width: 720px) {
-  #app { grid-template-columns: 1fr; }
+  #app { grid-template-columns: minmax(0, 1fr); }
+  header { flex-wrap: wrap; gap: .5rem; }
+  header strong { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   #menu { display: block; }
   nav { display: none; }
   .nav-open nav { display: flex; }
